@@ -29,7 +29,7 @@ with col2:
 
 st.write("")
 if st.button("Predecir Variedad de Arroz", type="primary", use_container_width=True):
-    columnas = list(x.columns)
+    columnas = list(scaler.feature_names_in_)
     datos_df = pd.DataFrame([[area, perimetro, eje_mayor, eje_menor, excentricidad, area_convexa, extension]], columns=columnas)
     datos_escalados = scaler.transform(datos_df)
     
