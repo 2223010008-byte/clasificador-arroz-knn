@@ -29,9 +29,8 @@ with col2:
 
 st.write("")
 if st.button("Predecir Variedad de Arroz", type="primary", use_container_width=True):
-    columnas = list(scaler.feature_names_in_)
-    datos_df = pd.DataFrame([[area, perimetro, eje_mayor, eje_menor, excentricidad, area_convexa, extension]], columns=columnas)
-    datos_escalados = scaler.transform(datos_df)
+    datos_array = np.array([[area, perimetro, eje_mayor, eje_menor, excentricidad, area_convexa, extension]])
+    datos_escalados = scaler.transform(datos_array)
     
     prediccion = modelo.predict(datos_escalados)[0]
     probabilidades = modelo.predict_proba(datos_escalados)[0]
